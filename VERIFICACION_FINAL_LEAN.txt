@@ -1,0 +1,61 @@
+================================================================================
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 PURO — TEOREMA #238 DE MILO
+================================================================================
+
+Teorema:        #238 del Indice Maestro de MILO
+Identificador:  MILO.CierreFamilia_5a_17_661.Bloque2.exactCoeffs_values
+Fuente interna: FORMAL_N3/Codigo01_MILO661_Bloque2_C34_Coeficientes_Ramas.lean (Codigo #1, L94-L96)
+Autor:          Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local:    2026-12-26 21:41:00 (Honda, Tolima, Colombia)
+Toolchain:      leanprover/lean4:v4.36.0 (puro, sin dependencias externas)
+Modo:           Compilacion en serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0)
+
+--------------------------------------------------------------------------------
+1. RESULTADO DE COMPILACION EN SERIE
+--------------------------------------------------------------------------------
+- Teorema238ExactCoeffsValues.lean:           EXIT_CODE_1 = 0
+- Teorema238ExactCoeffsValuesVerificado.lean: EXIT_CODE_2 = 0
+- Errores / advertencias:                     0 / 0
+- Procesos lean activos al finalizar:         LEAN_ACTIVOS = 0
+- Uso de sorry / sorryAx / native_decide:     0 / 0 / 0
+
+--------------------------------------------------------------------------------
+2. AUDITORIA DE AXIOMAS (#print axioms)
+--------------------------------------------------------------------------------
+- MILO.CierreFamilia_5a_17_661.Bloque2.exactCoeffs_values:
+    0 axiomas (does not depend on any axioms)
+- MILO.Teorema238Verificado.descomposicion_cuarticas_gaussianas_238:
+    0 axiomas (does not depend on any axioms)
+- MILO.Teorema238Verificado.conservacion_norma_exacta_238:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema238Verificado.simetria_conjugacion_y_paridad_238:
+    [propext]
+- MILO.Teorema238Verificado.puente_combinaciones_lineales_238:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema238Verificado.necesidad_hipotesis_y_testigos_238:
+    [propext]
+- MILO.Teorema238Verificado.teorema_238_maestro:
+    [propext, Classical.choice, Quot.sound]
+
+Conclusion de axiomas: TODAS las declaraciones dependen de 0 axiomas o
+exclusivamente de axiomas estandar de Lean 4 (sin sorryAx ni axiomas adicionales).
+
+--------------------------------------------------------------------------------
+3. VERIFICACION INDEPENDIENTE EN SYMPY (ARITMETICA EXACTA)
+--------------------------------------------------------------------------------
+- Guion:   F:\DEMOSTRACION\PRUEBAS\verificar_teorema_238_sympy.py
+- Version: SymPy 1.14.0
+- Estado:  ALL_OK (cuarticas de 17 y 661, los 5 vectores de exactCoeffs, norma
+           uniforme N^2 = 15944155579288561, simetria espejo, primitividad,
+           congruencias x % 40 = 0 y y % 8 = 1, 144 combinaciones lineales,
+           determinante det(ec 0, ec 1) = -15166725620818800, N % 5 = 4).
+
+--------------------------------------------------------------------------------
+4. VERIFICACION DE DOCUMENTOS PDF (COMPUERTA AUTOMATICA)
+--------------------------------------------------------------------------------
+- Articulo_Cientifico_Teorema_238.pdf:
+    A4, margenes 2.5 cm, >= 4 paginas, undef=0, overfull=0, pagebreaks=0, floats=0
+- Demostracion_Completa_Teorema_238.pdf:
+    A4, margenes 2.5 cm, >= 5 paginas, undef=0, overfull=0, pagebreaks=0, floats=0
+- Estado compuerta: ALL_OK=True
+================================================================================

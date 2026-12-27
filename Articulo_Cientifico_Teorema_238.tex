@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\vspace{0.35em}\noindent\textbf{Tabla \thetablacnt:} #1\par\vspace{0.6em}%
+}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{lema}{Lema}
+
+\title{\textbf{Determinación Exacta de los Coeficientes Gaussianos de Soporte Doble para la Familia $L = 5^a \cdot 17 \cdot 661$ en $N_3$}\\[0.4em]
+\large Teorema \#238 del Índice Maestro de MILO (\texttt{exactCoeffs\_values})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{26 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el contexto de la investigación constructiva y formal sobre el cuadrado mágico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales y primitividad), se demuestra y certifica en Lean 4.36.0 puro (sin dependencias externas y con cero axiomas en el resultado principal) el Teorema \#238 del Índice Maestro de MILO (\path{MILO.CierreFamilia_5a_17_661.Bloque2.exactCoeffs_values}). El resultado determina con aritmética entera exacta los cinco vectores de soporte doble asociados a las cuartas potencias gaussianas $(1+4i)^4$ y $(6+25i)^4$ en el Código \#1 ($L = 5^a \cdot 17 \cdot 661$, $a \ge 1$) del sector $N_3$. Además del teorema principal, se certifican cinco motores estructurales que establecen la descomposición cuártica primitiva de $17$ y $661$, la conservación exacta de la norma uniforme $N^2 = 17^4 \cdot 661^4 = 15\,944\,155\,579\,288\,561$ en los cinco vectores, la simetría espejo y las congruencias $40 \mid x$ y $y \equiv 1 \pmod 8$, el puente hacia las $144$ combinaciones lineales del Bloque Modular 2 y testigos constructivos de independencia lineal entera y coprimalidad con $5$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados, enteros gaussianos, sector $N_3$, familia $5^a \cdot 17 \cdot 661$, soporte doble, cuarta potencia gaussiana, verificación formal, Lean 4.
+
+\section{Introducción y alcance del resultado}
+
+El problema del cuadrado mágico $3\times 3$ de cuadrados perfectos exige hallar nueve enteros positivos distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$, con $\gcd(z_1,\dots,z_9)=1$, tales que la matriz $3\times 3$ de entradas estrictamente positivas $+z_k^2 > 0$ posea las ocho sumas mágicas (tres filas, tres columnas y dos diagonales) iguales a $3E$, donde $E = z_5^2$ es el centro. Las técnicas aritméticas y geométricas modernas sobre este problema han sido desarrolladas en trabajos de Bremner \cite{bremner1999}, Cain \cite{cain2023}, Rome--Yamagishi \cite{romeyamagishi2023} y Auel--Singer \cite{auelsinger2024}.
+
+En la arquitectura del sistema MILO, los centros $E$ se clasifican según el número $\omega(E)$ de primos distintos $p \equiv 1 \pmod 4$ que los dividen. Cerrados los sectores $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$), el sector $N_3$ ($\omega(E) = 3$) incorpora familias infinitas parametrizadas por la potencia de un primer primo $p_1 = 5$ acoplado a un par fijo de primos $p_2, p_3 \equiv 1 \pmod 4$. En particular, el **Código \#1** (\path{FORMAL_N3/Codigo01_MILO661_Bloque2_C34_Coeficientes_Ramas.lean}) analiza la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$).
+
+Para reducir las relaciones diofánticas de soporte doble sobre los primos $17 = 1^2 + 4^2$ y $661 = 6^2 + 25^2$ a sistemas lineales homogéneos en las coordenadas $(X, Y)$ de la potencia $(2 + i)^{4a}$ de norma $5^{4a}$, resulta indispensable determinar en aritmética entera exacta las cuatro orientaciones de $(1+4i)^4 \cdot (6+25i)^4$ en $\mathbb{Z}[i]$ junto con el ancla terminal $(0, N)$, donde $N = 17^2 \cdot 661^2$. Ese es precisamente el contenido del Teorema \#238.
+
+\begin{teorema}[Teorema \#238 de MILO]\label{teo:238}
+(\path{exactCoeffs_values}). Sean $\mathrm{gm}$, $\mathrm{gc}$, $\mathrm{gp}$ y $\mathrm{orient}$ la multiplicación, conjugación, potenciación y orientación en $\mathbb{Z}[i] \cong \mathbb{Z} \times \mathbb{Z}$, y sea $N := 17^2 \cdot 661^2 = 126\,270\,169$. Definiendo
+\begin{align*}
+\mathrm{exactCoeffs} := \bigl[(z_2, z_1) :\; &z = \mathrm{gm}\bigl(\mathrm{orient}(\mathrm{gp}((1,4),4), e),\; \mathrm{orient}(\mathrm{gp}((6,25),4), f)\bigr),\\
+&e, f \in \{\mathrm{false}, \mathrm{true}\}\bigr] \mathbin{+\!\!+} [(0, N)],
+\end{align*}
+se cumple exactamente:
+\begin{align*}
+\mathrm{exactCoeffs} = \bigl[&(-118\,558\,440,\; -43\,451\,719),\; (-4\,763\,640,\; 126\,180\,281),\\
+&(4\,763\,640,\; 126\,180\,281),\; (118\,558\,440,\; -43\,451\,719),\; (0,\; 126\,270\,169)\bigr].
+\end{align*}
+\end{teorema}
+
+El paquete verificado en Lean 4.36.0 puro acompaña el Teorema~\ref{teo:238} con cinco motores estructurales (Proposiciones~\ref{prop:cuarticas}--\ref{prop:necesidad}) y un teorema maestro (\path{teorema_238_maestro}) que certifican sus propiedades algebraicas, normativas, de simetría, de reducción lineal y de necesidad estructural.
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.} El Teorema \#238 fija incondicionalmente y con cero axiomas la base exacta de cinco vectores de soporte doble del Bloque Modular 2 del Código \#1 ($L = 5^a \cdot 17 \cdot 661$). Por sí solo este teorema \emph{no} cierra la totalidad del Código \#1 (que integra también las tablas de exclusión $c \ge 3$ módulo $191$, los certificados de ramas BR/AI y el bloque de $c = 2$), ni constituye el cierre global de $N_3$ ni la resolución del problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Descomposición cuártica gaussiana y conservación exacta de norma}
+
+Ambos primos $17$ y $661$ satisfacen $p \equiv 1 \pmod 4$, de modo que escinden en $\mathbb{Z}[i]$ como $17 = (1+4i)(1-4i)$ y $661 = (6+25i)(6-25i)$. Al elevar los factores gaussianos a la cuarta potencia aparecen las componentes exactas del soporte doble.
+
+\begin{proposicion}[Descomposición cuártica gaussiana]\label{prop:cuarticas}
+(\path{descomposicion_cuarticas_gaussianas_238}). En el anillo de enteros gaussianos $\mathbb{Z}[i]$ se verifican las igualdades exactas:
+\begin{align*}
+(1 + 4i)^4 &= 161 - 240i, & 161^2 + (-240)^2 &= 17^4 = 83\,521, \\
+(6 + 25i)^4 &= 256\,921 - 353\,400i, & 256\,921^2 + (-353\,400)^2 &= 661^4 = 190\,899\,960\,241,
+\end{align*}
+con $\gcd(161, 240) = 1$ y $\gcd(256\,921, 353\,400) = 1$, y el parámetro de anclaje satisface $N = 17^2 \cdot 661^2 = 11\,237^2 = 126\,270\,169$.
+\end{proposicion}
+
+\begin{proposicion}[Conservación universal y uniforme de norma]\label{prop:norma}
+(\path{conservacion_norma_exacta_238}). Sea $\mathrm{norm2}(a, b) := a^2 + b^2$. Para cualesquiera $z, w \in \mathbb{Z} \times \mathbb{Z}$ y $s \in \{\mathrm{false}, \mathrm{true}\}$ se cumplen:
+\[
+\mathrm{norm2}(\mathrm{gm}(z, w)) = \mathrm{norm2}(z)\cdot \mathrm{norm2}(w), \qquad \mathrm{norm2}(\mathrm{orient}(z, s)) = \mathrm{norm2}(z).
+\]
+En consecuencia, los cinco vectores $(x, y) \in \mathrm{exactCoeffs}$ descansan exactamente sobre la misma circunferencia entera:
+\[
+x^2 + y^2 = N^2 = 17^4 \cdot 661^4 = 15\,944\,155\,579\,288\,561.
+\]
+\end{proposicion}
+
+Esta propiedad geométrica es notable: los cuatro vectores gaussianos permutados $(z_2, z_1)$ y el vector axial terminal $(0, N)$ comparten exactamente el mismo radio euclídeo $N = 126\,270\,169$, lo cual homogeniza todas las combinaciones lineales triples del Bloque Modular 2.
+
+\section{Simetría espejo, primitividad y congruencias exactas}
+
+La acción simultánea de la conjugación en $\mathbb{Z}[i]$ sobre ambos factores $(e, f) \mapsto (\neg e, \neg f)$ conjuga el producto $z \mapsto \bar{z}$, lo que tras el intercambio $(z_2, z_1)$ invierte únicamente la primera coordenada y preserva la segunda.
+
+\begin{proposicion}[Simetría espejo, primitividad y paridad]\label{prop:simetria}
+(\path{simetria_conjugacion_y_paridad_238}). Denotando por $\mathrm{ec}(i)$ el $i$-ésimo elemento de $\mathrm{exactCoeffs}$ ($0 \le i \le 4$), se verifican:
+\begin{enumerate}
+  \item \emph{Emparejamiento espejo exacto:} $\mathrm{ec}(3) = (-\mathrm{ec}(0)_1, \mathrm{ec}(0)_2)$ y $\mathrm{ec}(2) = (-\mathrm{ec}(1)_1, \mathrm{ec}(1)_2)$.
+  \item \emph{Primitividad dicotómica:} $\gcd(|\mathrm{ec}(i)_1|, |\mathrm{ec}(i)_2|) = 1$ para $i \in \{0, 1, 2, 3\}$, mientras que $\gcd(|\mathrm{ec}(4)_1|, |\mathrm{ec}(4)_2|) = N = 126\,270\,169$.
+  \item \emph{Congruencias universales:} los cinco vectores $(x, y) \in \mathrm{exactCoeffs}$ satisfacen simultáneamente $40 \mid x$ y $y \equiv 1 \pmod 8$.
+\end{enumerate}
+\end{proposicion}
+
+La divisibilidad exacta $40 \mid x$ en los cinco vectores refleja que $240 = 6 \cdot 40$ y $353\,400 = 8\,835 \cdot 40$ son ambos múltiplos de $40$: en el producto $z_2 = a_1 b_2 \pm a_2 b_1$, ambos sumandos heredan el factor $40$, mientras que $z_1 = a_1 b_1 \mp a_2 b_2 \equiv 1 \cdot 1 - 0 \equiv 1 \pmod 8$. La Tabla~1 sintetiza los cinco vectores exactos y sus invariantes aritméticos.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|c|c|r|r|c|c|c|}
+\hline
+\textbf{Índice} & $(e, f)$ & \textbf{Coord. $x$} & \textbf{Coord. $y$} & $\gcd(|x|,|y|)$ & $x \bmod 40$ & $y \bmod 8$ \\
+\hline
+$\mathrm{ec}(0)$ & $(\mathrm{false}, \mathrm{false})$ & $-118\,558\,440$ & $-43\,451\,719$ & $1$ & $0$ & $1$ \\
+$\mathrm{ec}(1)$ & $(\mathrm{false}, \mathrm{true})$ & $-4\,763\,640$ & $126\,180\,281$ & $1$ & $0$ & $1$ \\
+$\mathrm{ec}(2)$ & $(\mathrm{true}, \mathrm{false})$ & $4\,763\,640$ & $126\,180\,281$ & $1$ & $0$ & $1$ \\
+$\mathrm{ec}(3)$ & $(\mathrm{true}, \mathrm{true})$ & $118\,558\,440$ & $-43\,451\,719$ & $1$ & $0$ & $1$ \\
+$\mathrm{ec}(4)$ & terminal & $0$ & $126\,270\,169$ & $126\,270\,169$ & $0$ & $1$ \\
+\hline
+\end{tabular}
+\tablacaption{Los cinco vectores de \path{exactCoeffs} (todos sobre $x^2 + y^2 = N^2 = 15\,944\,155\,579\,288\,561$) y sus invariantes verificados en SymPy 1.14.0 y Lean 4.36.0.}
+\end{center}
+
+\section{Puente hacia las 144 combinaciones lineales y necesidad estructural}
+
+En el Bloque Modular 2, cada vector $\mathrm{ec}(i)$ evalúa una forma lineal $\mathrm{value}(i, X, Y) := \mathrm{ec}(i)_1 X + \mathrm{ec}(i)_2 Y$ sobre el par primitivo $(X, Y)$ con $X^2 + Y^2 = 5^{4a}$.
+
+\begin{proposicion}[Puente algebraico a la reducción lineal]\label{prop:lineal}
+(\path{puente_combinaciones_lineales_238}). Para cualesquiera índices $i, j, k \in \mathbb{N}$ y enteros $t, e, f, X, Y \in \mathbb{Z}$, si $t\cdot \mathrm{value}(i, X, Y) = e\cdot \mathrm{value}(j, X, Y) + f\cdot \mathrm{value}(k, X, Y)$, entonces
+\[
+\mathrm{linear}(i, j, k, t, e, f)_1 \cdot X + \mathrm{linear}(i, j, k, t, e, f)_2 \cdot Y = 0.
+\]
+Además, $\mathrm{exactCoeffs}$ contiene exactamente $5$ vectores distintos dos a dos (\path{Nodup}), la lista de ternas activas tiene longitud $18$, y la lista resultante \path{linearCoeffs} tiene longitud exacta $18 \times 2 \times 2 \times 2 = 144$.
+\end{proposicion}
+
+\begin{proposicion}[Necesidad constructiva de los ingredientes]\label{prop:necesidad}
+(\path{necesidad_hipotesis_y_testigos_238}). Ningún componente de la definición de $\mathrm{exactCoeffs}$ es redundante:
+\begin{enumerate}
+  \item \emph{No trivialidad del intercambio $(z_2, z_1)$:} $\mathrm{ec}(0) = (-118\,558\,440, -43\,451\,719) \neq (-43\,451\,719, -118\,558\,440) = \mathrm{gm}(\mathrm{gp}((1,4),4), \mathrm{gp}((6,25),4))$.
+  \item \emph{Independencia lineal entera:} los dos pares no conjugados $\mathrm{ec}(0)$ y $\mathrm{ec}(1)$ son linealmente independientes sobre $\mathbb{Z}$, con determinante exacto
+  \[
+  \det(\mathrm{ec}(0), \mathrm{ec}(1)) = -15\,166\,725\,620\,818\,800 \neq 0.
+  \]
+  \item \emph{Ancla aritmética módulo $5$:} el parámetro $N = 126\,270\,169$ verifica $17 \mid N$, $661 \mid N$ y $N \equiv 4 \pmod 5$, garantizando $\gcd(N, 5) = 1$ para el contraste contra la norma $5^{4a} \equiv 0 \pmod{625}$ en la exclusión de ramas.
+\end{enumerate}
+\end{proposicion}
+
+\section{Verificación formal en Lean 4.36.0 puro}
+
+Una cualidad sobresaliente de este paquete es que ambos módulos se compilan en **Lean 4.36.0 puro** (sin importar Mathlib ni librerías externas), en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}), obteniendo `0` errores, `0` advertencias, `0 sorry`, `0 sorryAx` y ausencia total de \path{native_decide}. Más aún, el Teorema \#238 (\path{exactCoeffs_values}) y el Motor 1 dependen de **cero axiomas**.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|p{5.2cm}|p{5.2cm}|p{4.2cm}|}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido matemático} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\path{exactCoeffs_values} & Teorema \#238: los 5 vectores exactos de soporte doble ($L = 5^a \cdot 17 \cdot 661$) & \texttt{0} axiomas \\
+\path{descomposicion_cuarticas_gaussianas_238} & Motor 1: cuartas potencias primitivas de $17$ y $661$ y $N = 11\,237^2$ & \texttt{0} axiomas \\
+\path{conservacion_norma_exacta_238} & Motor 2: Brahmagupta--Fibonacci y norma uniforme $N^2$ en los 5 vectores & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{simetria_conjugacion_y_paridad_238} & Motor 3: simetría espejo, primitividad y $40\mid x,\; y\equiv 1\pmod 8$ & \texttt{propext} \\
+\path{puente_combinaciones_lineales_238} & Motor 4: reducción lineal, $5$ vectores distintos, $18$ ternas y $144$ filas & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_238} & Motor 5: intercambio no trivial, $\det(\mathrm{ec}(0),\mathrm{ec}(1))\neq 0$ y $N\equiv 4\pmod 5$ & \texttt{propext} \\
+\path{teorema_238_maestro} & Síntesis unificada del Teorema \#238 y sus cinco motores & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean 4.36.0 puro y auditoría de axiomas del paquete del Teorema \#238.}
+\end{center}
+
+La verificación independiente en SymPy 1.14.0 (\path{PRUEBAS/verificar_teorema_238_sympy.py}) confirma todas las identidades simbólicas y numéricas con resultado \texttt{ALL\_OK}.
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999}
+A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+
+\bibitem{cain2023}
+J.~Cain, \emph{The Magic Square of Squares Problem}, compendio de resultados sobre cuadrados mágicos $3\times 3$ de cuadrados, 2023.
+
+\bibitem{romeyamagishi2023}
+N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares}, preimpresión arXiv, 2023.
+
+\bibitem{auelsinger2024}
+A.~Auel y A.~Singer, \emph{Geometry of magic squares of squares}, superficies K3 y curvas elípticas asociadas, 2024.
+
+\bibitem{milo238}
+G.~A.~Rojas Avilés (MILO), \emph{Codigo01\_MILO661\_Bloque2\_C34\_Coeficientes\_Ramas.lean} (Código \#1, Bloque Modular 2, líneas 94--96), repositorio interno \path{FORMAL_N3}, 2026.
+
+\bibitem{democompleta238}
+G.~A.~Rojas Avilés (MILO), \emph{Demostración Completa del Teorema \#238 de MILO}, documento adjunto en este paquete (\path{Demostracion_Completa_Teorema_238.pdf}), 2026.
+\end{thebibliography}
+
+\end{document}

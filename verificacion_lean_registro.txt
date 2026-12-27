@@ -1,0 +1,15 @@
+=== COMPILACION LEAN 4.36.0 PURO (EN SERIE, -j 1, LEAN_NUM_THREADS=1) ===
+FECHA: 2026-12-26 21:42:32
+--- Teorema238ExactCoeffsValues.lean ---
+'MILO.CierreFamilia_5a_17_661.Bloque2.exactCoeffs_values' does not depend on any axioms
+EXIT_CODE_1: 0
+--- Teorema238ExactCoeffsValuesVerificado.lean ---
+'MILO.CierreFamilia_5a_17_661.Bloque2.exactCoeffs_values' does not depend on any axioms
+'MILO.Teorema238Verificado.descomposicion_cuarticas_gaussianas_238' does not depend on any axioms
+'MILO.Teorema238Verificado.conservacion_norma_exacta_238' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema238Verificado.simetria_conjugacion_y_paridad_238' depends on axioms: [propext]
+'MILO.Teorema238Verificado.puente_combinaciones_lineales_238' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema238Verificado.necesidad_hipotesis_y_testigos_238' depends on axioms: [propext]
+'MILO.Teorema238Verificado.teorema_238_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

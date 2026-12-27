@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\vspace{0.35em}\noindent\textbf{Tabla \thetablacnt:} #1\par\vspace{0.6em}%
+}
+
+\title{\textbf{Demostración Completa del Teorema \#238 de MILO}\\[0.35em]
+\large Coeficientes Gaussianos Exactos de Soporte Doble para la Familia $L = 5^a \cdot 17 \cdot 661$ (\texttt{exactCoeffs\_values})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{26 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento desarrolla paso a paso, sin omisiones y en aritmética entera exacta, la demostración del **Teorema \#238** del Índice Maestro de MILO (\path{MILO.CierreFamilia_5a_17_661.Bloque2.exactCoeffs_values}), procedente del Bloque Modular 2 del Código \#1 (\path{FORMAL_N3/Codigo01_MILO661_Bloque2_C34_Coeficientes_Ramas.lean}, líneas 94--96) en el programa de investigación sobre el cuadrado mágico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales y primitividad).
+
+En el sector $N_3$ ($\omega(E) = 3$), el Código \#1 trata la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). Al factorizar los primos $17 = 1^2 + 4^2$ y $661 = 6^2 + 25^2$ en el anillo de enteros gaussianos $\mathbb{Z}[i]$ y elevarlos a la cuarta potencia, emergen cuatro orientaciones de soporte doble que, junto con el vector axial $(0, N)$ ($N = 17^2 \cdot 661^2$), generan las $144$ ecuaciones lineales homogéneas del Bloque Modular 2.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#238 (\path{exactCoeffs_values}).}
+En $\mathbb{Z}[i] \cong \mathbb{Z} \times \mathbb{Z}$, con las operaciones $\mathrm{gm}((a,b),(c,d)) = (ac - bd, ad + bc)$, $\mathrm{gc}(a,b) = (a,-b)$, $\mathrm{gp}(z,n) = z^n$, $\mathrm{orient}(z, \mathrm{false}) = z$, $\mathrm{orient}(z, \mathrm{true}) = \mathrm{gc}(z)$ y $N = 17^2 \cdot 661^2$, la lista
+\begin{align*}
+\mathrm{exactCoeffs} := \bigl[(z_2, z_1) :\; &e, f \in [\mathrm{false}, \mathrm{true}],\\
+&z = \mathrm{gm}\bigl(\mathrm{orient}(\mathrm{gp}((1,4),4), e),\; \mathrm{orient}(\mathrm{gp}((6,25),4), f)\bigr)\bigr] \mathbin{+\!\!+} [(0, N)]
+\end{align*}
+toma los cinco valores enteros exactos:
+\begin{align*}
+\mathrm{ec}(0) &= (-118\,558\,440,\; -43\,451\,719), \\
+\mathrm{ec}(1) &= (-4\,763\,640,\; 126\,180\,281), \\
+\mathrm{ec}(2) &= (4\,763\,640,\; 126\,180\,281), \\
+\mathrm{ec}(3) &= (118\,558\,440,\; -43\,451\,719), \\
+\mathrm{ec}(4) &= (0,\; 126\,270\,169).
+\end{align*}
+
+\medskip
+\noindent\textbf{Motores estructurales demostrados en este documento.}
+Además del cálculo exacto del Teorema \#238, se demuestran los cinco motores formales contenidos en el archivo \path{Teorema238ExactCoeffsValuesVerificado.lean}:
+\begin{itemize}
+  \item \textbf{Motor 1 (\path{descomposicion_cuarticas_gaussianas_238}):} cálculo explícito de $(1+4i)^4$ y $(6+25i)^4$, sus normas exactas $17^4$ y $661^4$, su primitividad y la factorización $N = 11\,237^2 = 126\,270\,169$.
+  \item \textbf{Motor 2 (\path{conservacion_norma_exacta_238}):} prueba algebraica de la multiplicatividad de la norma (Brahmagupta--Fibonacci), invariancia bajo \path{orient} y norma uniforme $N^2 = 15\,944\,155\,579\,288\,561$ en los cinco vectores.
+  \item \textbf{Motor 3 (\path{simetria_conjugacion_y_paridad_238}):} simetría espejo exacta entre $\mathrm{ec}(0) \leftrightarrow \mathrm{ec}(3)$ y $\mathrm{ec}(1) \leftrightarrow \mathrm{ec}(2)$, primitividad de $\mathrm{ec}(0),\dots,\mathrm{ec}(3)$ y congruencias $40 \mid x$ y $y \equiv 1 \pmod 8$ en los cinco vectores.
+  \item \textbf{Motor 4 (\path{puente_combinaciones_lineales_238}):} reducción lineal desde relaciones triples, distinción dos a dos de los $5$ vectores y recuento exacto de las $144$ combinaciones lineales.
+  \item \textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_238}):} necesidad del intercambio $(z_2, z_1)$, determinante no nulo $\det(\mathrm{ec}(0), \mathrm{ec}(1)) = -15\,166\,725\,620\,818\,800$ y coprimalidad $N \equiv 4 \pmod 5$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Esta demostración cierra incondicionalmente la determinación y caracterización estructural de los cinco vectores exactos de soporte doble del Bloque Modular 2 del Código \#1 ($L = 5^a \cdot 17 \cdot 661$). No cierra por sí sola las demás etapas del Código \#1 (tablas $c \ge 3$ y $c = 2$), el cierre global de $N_3$ ni el problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Cuartas potencias gaussianas de $17$ y $661$ (Motor 1)}
+
+Calculamos paso a paso $\mathrm{gp}((1, 4), 4)$ y $\mathrm{gp}((6, 25), 4)$ mediante la recurrencia $\mathrm{gp}(z, n+1) = \mathrm{gm}(\mathrm{gp}(z, n), z)$ con $\mathrm{gp}(z, 0) = (1, 0)$:
+
+\medskip
+\noindent\textbf{Para $q = 17 = 1^2 + 4^2$ ($z = (1, 4)$):}
+\begin{align*}
+z^1 &= (1, 4), \\
+z^2 &= (1\cdot 1 - 4\cdot 4,\; 1\cdot 4 + 4\cdot 1) = (-15, 8), \\
+z^3 &= (-15\cdot 1 - 8\cdot 4,\; -15\cdot 4 + 8\cdot 1) = (-47, -52), \\
+z^4 &= (-47\cdot 1 - (-52)\cdot 4,\; -47\cdot 4 + (-52)\cdot 1) = (-47 + 208,\; -188 - 52) = (161, -240).
+\end{align*}
+Verificamos su norma exacta y primitividad:
+\[
+161^2 + (-240)^2 = 25\,921 + 57\,600 = 83\,521 = 289^2 = 17^4.
+\]
+Por el algoritmo de Euclides: $240 = 1\cdot 161 + 79$, $161 = 2\cdot 79 + 3$, $79 = 26\cdot 3 + 1$, luego $\gcd(161, 240) = 1$.
+
+\medskip
+\noindent\textbf{Para $r = 661 = 6^2 + 25^2$ ($w = (6, 25)$):}
+\begin{align*}
+w^1 &= (6, 25), \\
+w^2 &= (6^2 - 25^2,\; 2\cdot 6\cdot 25) = (36 - 625,\; 300) = (-589, 300), \\
+w^4 &= (w^2)^2 = \bigl((-589)^2 - 300^2,\; 2(-589)(300)\bigr) \\
+    &= (346\,921 - 90\,000,\; -353\,400) = (256\,921, -353\,400).
+\end{align*}
+Su norma exacta es:
+\begin{align*}
+256\,921^2 + (-353\,400)^2 &= 66\,008\,399\,841 + 124\,891\,560\,000 \\
+&= 190\,899\,960\,241 = 436\,921^2 = 661^4.
+\end{align*}
+Como $256\,921 = 436\,921 - 180\,000$ no es divisible por $2, 3, 5$ ni por $19$ ni por $31$ (y $353\,400 = 2^3 \cdot 3 \cdot 5^2 \cdot 19 \cdot 31$), se tiene $\gcd(256\,921, 353\,400) = 1$.
+
+Finalmente, el ancla terminal $N$ vale:
+\[
+N = 17^2 \cdot 661^2 = 289 \cdot 436\,921 = (17 \cdot 661)^2 = 11\,237^2 = 126\,270\,169.
+\]
+
+\section{Paso 2: Cálculo exacto de las cuatro orientaciones y cierre del Teorema \#238}
+
+Sean $Q = (161, -240)$ y $R = (256\,921, -353\,400)$. Calculamos los cuatro productos fundamentales:
+\begin{align*}
+P_1 &:= 161 \cdot 256\,921 = 41\,364\,281, & P_2 &:= 240 \cdot 353\,400 = 84\,816\,000, \\
+P_3 &:= 161 \cdot 353\,400 = 56\,897\,400, & P_4 &:= 240 \cdot 256\,921 = 61\,661\,040.
+\end{align*}
+A partir de $P_1, P_2, P_3, P_4$, evaluamos $\mathrm{gm}(\mathrm{orient}(Q, e), \mathrm{orient}(R, f)) = (z_1, z_2)$ para las cuatro parejas $(e, f)$ y aplicamos el intercambio $(z_2, z_1)$:
+
+\begin{enumerate}
+  \item \textbf{$(e, f) = (\mathrm{false}, \mathrm{false})$:} $\mathrm{gm}((161, -240), (256\,921, -353\,400))$ tiene:
+  \begin{align*}
+  z_1 &= P_1 - P_2 = 41\,364\,281 - 84\,816\,000 = -43\,451\,719, \\
+  z_2 &= -P_3 - P_4 = -56\,897\,400 - 61\,661\,040 = -118\,558\,440.
+  \end{align*}
+  Tras el intercambio $(z_2, z_1)$ resulta $\mathrm{ec}(0) = (-118\,558\,440,\; -43\,451\,719)$.
+
+  \item \textbf{$(e, f) = (\mathrm{false}, \mathrm{true})$:} $\mathrm{gm}((161, -240), (256\,921, 353\,400))$ tiene:
+  \begin{align*}
+  z_1 &= P_1 + P_2 = 41\,364\,281 + 84\,816\,000 = 126\,180\,281, \\
+  z_2 &= P_3 - P_4 = 56\,897\,400 - 61\,661\,040 = -4\,763\,640.
+  \end{align*}
+  Tras el intercambio $(z_2, z_1)$ resulta $\mathrm{ec}(1) = (-4\,763\,640,\; 126\,180\,281)$.
+
+  \item \textbf{$(e, f) = (\mathrm{true}, \mathrm{false})$:} $\mathrm{gm}((161, 240), (256\,921, -353\,400))$ es el conjugado exacto del caso anterior:
+  \[
+  z_1 = P_1 + P_2 = 126\,180\,281, \qquad z_2 = -P_3 + P_4 = 4\,763\,640,
+  \]
+  entregando $\mathrm{ec}(2) = (4\,763\,640,\; 126\,180\,281)$.
+
+  \item \textbf{$(e, f) = (\mathrm{true}, \mathrm{true})$:} $\mathrm{gm}((161, 240), (256\,921, 353\,400))$ es el conjugado exacto del primer caso:
+  \[
+  z_1 = P_1 - P_2 = -43\,451\,719, \qquad z_2 = P_3 + P_4 = 118\,558\,440,
+  \]
+  entregando $\mathrm{ec}(3) = (118\,558\,440,\; -43\,451\,719)$.
+
+  \item \textbf{Vector terminal:} se anexa $\mathrm{ec}(4) = (0, N) = (0,\; 126\,270\,169)$.
+\end{enumerate}
+Queda completamente demostrado el Teorema \#238 (\path{exactCoeffs_values}). $\square$
+
+\section{Paso 3: Conservación universal de la norma $N^2$ (Motor 2)}
+
+Para cualesquiera $(a, b), (c, d) \in \mathbb{Z} \times \mathbb{Z}$, expandimos directamente la identidad de Brahmagupta--Fibonacci:
+\begin{align*}
+\mathrm{norm2}(\mathrm{gm}((a, b), (c, d))) &= (ac - bd)^2 + (ad + bc)^2 \\
+&= (a^2 c^2 - 2abcd + b^2 d^2) + (a^2 d^2 + 2abcd + b^2 c^2) \\
+&= a^2(c^2 + d^2) + b^2(c^2 + d^2) = (a^2 + b^2)(c^2 + d^2) \\
+&= \mathrm{norm2}(a, b)\cdot \mathrm{norm2}(c, d).
+\end{align*}
+Para la orientación, $\mathrm{norm2}(\mathrm{orient}((a,b), \mathrm{false})) = a^2 + b^2$ y $\mathrm{norm2}(\mathrm{orient}((a,b), \mathrm{true})) = a^2 + (-b)^2 = a^2 + b^2$. Como el intercambio $(z_2, z_1)$ también preserva $z_2^2 + z_1^2 = z_1^2 + z_2^2$, cada uno de los cuatro vectores gaussianos $\mathrm{ec}(0), \dots, \mathrm{ec}(3)$ cumple:
+\[
+\mathrm{norm2}(\mathrm{ec}(i)) = \mathrm{norm2}(Q) \cdot \mathrm{norm2}(R) = 17^4 \cdot 661^4 = (17^2 \cdot 661^2)^2 = N^2 = 15\,944\,155\,579\,288\,561.
+\]
+Y el vector terminal $\mathrm{ec}(4) = (0, N)$ cumple trivialmente $0^2 + N^2 = N^2$. Así los cinco vectores de \path{exactCoeffs} comparten exactamente la misma norma cuadrada $N^2$. $\square$
+
+\section{Paso 4: Simetría espejo, primitividad y congruencias módulo $40$ y $8$ (Motor 3)}
+
+De las expresiones del Paso 2 se lee de inmediato la simetría espejo:
+\begin{align*}
+\mathrm{ec}(3) &= (P_3 + P_4,\; P_1 - P_2) = (-\mathrm{ec}(0)_1,\; \mathrm{ec}(0)_2), \\
+\mathrm{ec}(2) &= (P_4 - P_3,\; P_1 + P_2) = (-\mathrm{ec}(1)_1,\; \mathrm{ec}(1)_2).
+\end{align*}
+En cuanto a las congruencias exactas:
+\begin{itemize}
+  \item Tanto $240 = 6 \cdot 40$ como $353\,400 = 8\,835 \cdot 40$ son múltiplos de $40$. Por consiguiente, $P_3 = 161 \cdot 353\,400$ y $P_4 = 240 \cdot 256\,921$ son ambos divisibles por $40$, lo que implica $40 \mid \pm P_3 \pm P_4$, es decir $40 \mid \mathrm{ec}(i)_1$ para $i \in \{0, 1, 2, 3\}$. Además $40 \mid 0 = \mathrm{ec}(4)_1$.
+  \item Módulo $8$, $161 \equiv 1$, $256\,921 \equiv 1$ y $8 \mid 240$, $8 \mid 353\,400$, de donde $P_1 \equiv 1 \pmod 8$ y $P_2 \equiv 0 \pmod 8$. En consecuencia $\mathrm{ec}(i)_2 = P_1 \pm P_2 \equiv 1 \pmod 8$ para $i \in \{0, 1, 2, 3\}$. Y para $\mathrm{ec}(4)_2 = N = 11\,237^2$, al ser $11\,237$ impar se cumple $11\,237^2 \equiv 1 \pmod 8$.
+\end{itemize}
+Respecto a la primitividad, la factorización en el dominio de ideales principales $\mathbb{Z}[i]$ implica que $\pi_{17}^4$ y $\pi_{661}^4$ son coprimos entre sí y con sus conjugados respectivos, por lo cual sus cuatro productos orientados tienen $\gcd(|x|, |y|) = 1$, como se verifica directamente mediante \texttt{Int.gcd} en Lean 4 y en SymPy (Tabla~1). En cambio $\gcd(0, N) = N = 126\,270\,169$.
+
+\section{Paso 5: Reducción lineal, conteo exacto y testigos de necesidad (Motores 4 y 5)}
+
+\noindent\textbf{Motor 4 (\path{puente_combinaciones_lineales_238}).}
+Dada la hipótesis $t \cdot \mathrm{value}(i, X, Y) = e \cdot \mathrm{value}(j, X, Y) + f \cdot \mathrm{value}(k, X, Y)$, desarrollamos:
+\[
+t(\mathrm{ec}(i)_1 X + \mathrm{ec}(i)_2 Y) - e(\mathrm{ec}(j)_1 X + \mathrm{ec}(j)_2 Y) - f(\mathrm{ec}(k)_1 X + \mathrm{ec}(k)_2 Y) = 0.
+\]
+Reagrupando los coeficientes de $X$ y de $Y$ resulta exactamente
+\[
+\bigl(t\,\mathrm{ec}(i)_1 - e\,\mathrm{ec}(j)_1 - f\,\mathrm{ec}(k)_1\bigr) X + \bigl(t\,\mathrm{ec}(i)_2 - e\,\mathrm{ec}(j)_2 - f\,\mathrm{ec}(k)_2\bigr) Y = 0,
+\]
+es decir $(\mathrm{linear}\;i\;j\;k\;t\;e\;f)_1 X + (\mathrm{linear}\;i\;j\;k\;t\;e\;f)_2 Y = 0$. Al recorrer las $18$ ternas de \path{triples}, los $2$ valores $t \in \{1, 2\}$, los $2$ signos $e \in \{1, -1\}$ y los $2$ signos $f \in \{1, -1\}$, el producto cartesiano genera exactamente $18 \times 2 \times 2 \times 2 = 144$ vectores lineales en \path{linearCoeffs}. Además, las primeras coordenadas de \path{exactCoeffs} son $-118\,558\,440$, $-4\,763\,640$, $4\,763\,640$, $118\,558\,440$ y $0$, todas distintas entre sí, lo que certifica \path{exactCoeffs.Nodup}.
+
+\medskip
+\noindent\textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_238}).}
+Verificamos explícitamente los tres testigos constructivos de necesidad:
+\begin{enumerate}
+  \item \emph{Intercambio no trivial:} $\mathrm{ec}(0) = (-118\,558\,440, -43\,451\,719)$ difiere de $\mathrm{gm}(Q, R) = (-43\,451\,719, -118\,558\,440)$ porque $-118\,558\,440 \neq -43\,451\,719$.
+  \item \emph{Independencia lineal entera:} calculamos el determinante exacto de $\mathrm{ec}(0)$ y $\mathrm{ec}(1)$:
+  \begin{align*}
+  \det(\mathrm{ec}(0), \mathrm{ec}(1)) &= (-118\,558\,440)(126\,180\,281) - (-43\,451\,719)(-4\,763\,640) \\
+  &= -14\,959\,737\,275\,465\,640 - 206\,988\,345\,353\,160 \\
+  &= -15\,166\,725\,620\,818\,800 \neq 0.
+  \end{align*}
+  \item \emph{Ancla coprima con $5$:} $N = 17^2 \cdot 661^2 \equiv 2^2 \cdot 1^2 = 4 \pmod 5$, además de $17 \mid N$ y $661 \mid N$. Esta coprimalidad con $5$ es esencial para que las filas reducidas de \path{branchRows} no sean divisibles por $625 = 5^4$ frente a $X^2 + Y^2 = 5^{4a}$.
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|r|p{6.0cm}|}
+\hline
+\textbf{Cantidad / Testigo} & \textbf{Valor exacto} & \textbf{Función estructural} \\
+\hline
+$Q = (1+4i)^4$ & $(161,\; -240)$ & Cuarta potencia primitiva de $17$ ($\|Q\|^2 = 83\,521$) \\
+$R = (6+25i)^4$ & $(256\,921,\; -353\,400)$ & Cuarta potencia primitiva de $661$ ($\|R\|^2 = 661^4$) \\
+$N = 17^2 \cdot 661^2$ & $126\,270\,169$ & Radio común ($= 11\,237^2$) y $N \equiv 4 \pmod 5$ \\
+$N^2 = 17^4 \cdot 661^4$ & $15\,944\,155\,579\,288\,561$ & Norma cuadrada exacta de los $5$ vectores \\
+$\det(\mathrm{ec}(0), \mathrm{ec}(1))$ & $-15\,166\,725\,620\,818\,800$ & Independencia lineal entera de los pares \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de cantidades exactas verificadas de forma independiente en SymPy 1.14.0 y Lean 4.36.0.}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+Todos los pasos están certificados en Lean 4.36.0 puro (sin dependencias externas de Mathlib), compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+  \item \path{Teorema238ExactCoeffsValues.lean}: define $\mathrm{gm}$, $\mathrm{gc}$, $\mathrm{gp}$, $\mathrm{orient}$, $N$, \path{exactCoeffs} y certifica el Teorema \#238 (\path{exactCoeffs_values}) con \texttt{0} axiomas.
+  \item \path{Teorema238ExactCoeffsValuesVerificado.lean}: importa el extracto puro y demuestra los cinco motores estructurales junto con \path{teorema_238_maestro}, auditados con \path{#print axioms}.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|p{5.2cm}|p{5.2cm}|p{4.2cm}|}
+\hline
+\textbf{Declaración Lean 4} & \textbf{Paso correspondiente} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\path{exactCoeffs_values} & Pasos 1 y 2 (Teorema \#238) & \texttt{0} axiomas \\
+\path{descomposicion_cuarticas_gaussianas_238} & Paso 1 (Motor 1: cuartas potencias) & \texttt{0} axiomas \\
+\path{conservacion_norma_exacta_238} & Paso 3 (Motor 2: norma uniforme $N^2$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{simetria_conjugacion_y_paridad_238} & Paso 4 (Motor 3: espejo y congruencias) & \texttt{propext} \\
+\path{puente_combinaciones_lineales_238} & Paso 5 (Motor 4: $144$ filas lineales) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_238} & Paso 5 (Motor 5: testigos de necesidad) & \texttt{propext} \\
+\path{teorema_238_maestro} & Síntesis global del paquete \#238 & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia entre los pasos de la demostración y las declaraciones certificadas en Lean 4.36.0 puro.}
+\end{center}
+
+\noindent\textbf{Cierre explícito de alcance.} La compilación en serie confirma \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, ausencia de \path{native_decide} y uso exclusivo de \texttt{0} axiomas o axiomas estándar de Lean 4. El Teorema \#238 establece incondicionalmente la base exacta de cinco vectores de soporte doble del Bloque Modular 2 del Código \#1 ($L = 5^a \cdot 17 \cdot 661$), dejando explícitamente delimitadas las etapas externas a su alcance (cierre completo del Código \#1, cierre global de $N_3$ y centros con $\omega(E) \ge 4$).
+
+\end{document}
